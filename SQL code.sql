@@ -130,7 +130,7 @@ CREATE TABLE fact_swiggy_orders(
     Order_id INT IDENTITY(1,1) PRIMARY KEY,
 
     Date_id INT,
-    Price_INT DECIMAL(10,2),
+    Price_INR DECIMAL(10,2),
     Rating DECIMAL(10,2),
     Rating_Count INT,
 
@@ -195,7 +195,7 @@ FROM swiggy_data;
 INSERT INTO fact_swiggy_orders
 (
     Date_id,
-    Price_INT,
+    Price_INR,
     Rating,
     Rating_Count ,
     Location_id ,
@@ -259,12 +259,12 @@ FROM fact_swiggy_orders;
 
 -- 2. Total Revenue (INR Million)
 SELECT
-    FORMAT(SUM(CONVERT(FLOAT, price_INT)) / 1000000, 'N2') + ' INR Million' AS Total_Revenue
+    FORMAT(SUM(CONVERT(FLOAT, price_INR)) / 1000000, 'N2') + ' INR Million' AS Total_Revenue
 FROM fact_swiggy_orders;
 
 -- 3. Average Dish price
 SELECT
-    FORMAT(SUM(CONVERT(FLOAT, price_INT)), 'N2') + ' INR' AS Avg_Dish_Price
+    FORMAT(SUM(CONVERT(FLOAT, price_INR)), 'N2') + ' INR' AS Avg_Dish_Price
 FROM fact_swiggy_orders;
 
 --4. Average Rating
@@ -402,9 +402,9 @@ With total order distribution across these ranges.*/
 
 SELECT
     CASE
-        WHEN CONVERT(FLOAT, Price_INT) BETWEEN 0 AND 199 THEN '0-199'
-        WHEN CONVERT(FLOAT, Price_INT) BETWEEN 200 AND 299 THEN '200-299'
-        WHEN CONVERT(FLOAT, Price_INT) BETWEEN 300 AND 499 THEN '300-499'
+        WHEN CONVERT(FLOAT, Price_INR) BETWEEN 0 AND 199 THEN '0-199'
+        WHEN CONVERT(FLOAT, Price_INR) BETWEEN 200 AND 299 THEN '200-299'
+        WHEN CONVERT(FLOAT, Price_INR) BETWEEN 300 AND 499 THEN '300-499'
         ELSE '500+'
     END AS price_range,
 
@@ -414,9 +414,9 @@ FROM fact_swiggy_orders
 
 GROUP BY
     CASE
-        WHEN CONVERT(FLOAT, Price_INT) BETWEEN 0 AND 199 THEN '0-199'
-        WHEN CONVERT(FLOAT, Price_INT) BETWEEN 200 AND 299 THEN '200-299'
-        WHEN CONVERT(FLOAT, Price_INT) BETWEEN 300 AND 499 THEN '300-499'
+        WHEN CONVERT(FLOAT, Price_INR) BETWEEN 0 AND 199 THEN '0-199'
+        WHEN CONVERT(FLOAT, Price_INR) BETWEEN 200 AND 299 THEN '200-299'
+        WHEN CONVERT(FLOAT, Price_INR) BETWEEN 300 AND 499 THEN '300-499'
         ELSE '500+'
     END
 ORDER BY total_orders DESC;
@@ -430,5 +430,6 @@ SELECT
 FROM fact_swiggy_orders
 GROUP BY Rating
 ORDER BY COUNT(*) DESC; 
+
 
 -- END
